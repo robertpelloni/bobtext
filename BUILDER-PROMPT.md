@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+PCRE2 and uchardet are CMake; libunistring is GNU autotools (provision autoconf/automake/libtool for any regeneration; the shipped configure is used as-is). ICU is cross-referenced from bobdoc — not rebuilt here.
+
+## Build order (against the pinned references)
+1. `libs/pcre2` (CMake, with its JIT and Unicode support enabled). 2. `libs/libunistring` (`./configure && make`). 3. `libs/uchardet` (CMake). Shaping (HarfBuzz) lives in bobgfx and layout glue in bobfont — this repo stops at processing.
+
+## Entry points
+Per library in-tree defaults as above.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own tests green (PCRE2's RunTest suite, libunistring's suite, uchardet's). 3. Conformance corpora: the Unicode test data (normalization/segmentation) through libunistring, a fixed regex torture set through PCRE2, and encoding-detection samples with known encodings through uchardet — accuracy recorded per corpus, misses listed, not averaged away.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
