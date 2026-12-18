@@ -1,0 +1,9 @@
+[submodule "libs/pcre2"]
+	path = libs/pcre2
+	url = https://github.com/PCRE2Project/pcre2.git
+[submodule "libs/libunistring"]
+	path = libs/libunistring
+	url = https://https.git.savannah.gnu.org/git/libunistring.git
+[submodule "libs/uchardet"]
+	path = libs/uchardet
+	url = https://gitlab.freedesktop.org/uchardet/uchardet.git
